@@ -360,6 +360,8 @@ footer .lema{width:100%;margin:0;font-stretch:75%;font-weight:900;text-transform
 .nav nav a:hover::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .cartel .pelea{opacity:1;transform:none}.js .tit-rv .linea>span,.js .cartel .pelea .esq,.js .foto-rv img{transform:none}}
 </style>
+<link rel="stylesheet" href="/patrocinio/noti.css">
+<script src="/patrocinio/noti.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -734,6 +736,8 @@ $('#idioma').onclick=()=>{ ponIdioma(LANG==='en'?'es':'en'); guarda('f2o_lang',L
 if(LANG==='en') ponIdioma('en');
 </script>
 <script>
+window.__NOTI_ICONO='img/logo.webp';
+addEventListener('message',e=>{ if(e.origin!==location.origin||!e.data||e.data.tipo!=='f2o-logo') return; window.__notiMovil&&window.__notiMovil(); });
 (()=>{ const f=document.getElementById('patro-3d'); if(!f) return;
   const cargar=()=>{ if(!f.src) f.src=f.dataset.src; };
   if('IntersectionObserver' in window){ const o=new IntersectionObserver(e=>{ if(e.some(x=>x.isIntersecting)){ cargar(); o.disconnect(); } },{rootMargin:'600px 0px'}); o.observe(f); } else cargar();

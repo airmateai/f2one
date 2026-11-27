@@ -243,6 +243,25 @@ html.embed #patro .pie>div{max-width:none}
 html.embed #patro .nota-e{display:block}
 #patro .nota-e{display:none;width:100%;margin:0;color:#8d8d93;font-size:12px;text-align:center}
 </style>
+<style>
+.noti-movil{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));max-width:420px;margin:0 auto;z-index:9999;display:flex;gap:11px;align-items:flex-start;padding:11px 13px 12px;border-radius:22px;background:rgba(38,38,40,.78);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 30px -8px rgba(0,0,0,.6);color:#fff;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter Tight',system-ui,sans-serif;transform:translateY(-160%);transition:transform .6s cubic-bezier(.2,1,.3,1.15)}
+.noti-movil.on{transform:none}
+.noti-movil img{width:38px;height:38px;border-radius:9px;flex:0 0 auto;margin-top:1px}
+.noti-movil .c{flex:1;min-width:0}
+.noti-movil .app{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.6);letter-spacing:.01em;margin-bottom:2px;text-transform:uppercase}
+.noti-movil .app span{text-transform:none}
+.noti-movil b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.noti-movil p{margin:1px 0 0;font-size:14.5px;line-height:1.3;color:rgba(255,255,255,.92)}
+</style>
+<script>
+window.__notiMovil=function(){ let n=document.getElementById('noti-movil');
+  if(!n){ n=document.createElement('a'); n.id='noti-movil'; n.className='noti-movil'; n.target='_blank'; n.rel='noopener';
+    n.href='https://wa.me/34663942172?text='+encodeURIComponent('Hola, he probado mi logo en la web y quiero patrocinar la Fight2One 13');
+    n.innerHTML='<img src="'+(window.__NOTI_ICONO||'logo.jpg')+'" alt=""><div class="c"><div class="app">Fight2One<span>ahora</span></div><b>Así se vería tu marca el 13 de marzo 🔥</b><p>Toca aquí y escríbenos por WhatsApp para patrocinar la F2ONE 13.</p></div>';
+    document.body.appendChild(n);
+    let y0=null; n.addEventListener('touchstart',e=>{ y0=e.touches[0].clientY; },{passive:true}); n.addEventListener('touchmove',e=>{ if(y0!==null&&e.touches[0].clientY-y0<-25){ n.classList.remove('on'); y0=null; } },{passive:true}); }
+  n.classList.remove('on'); void n.offsetWidth; n.classList.add('on'); clearTimeout(n._t); n._t=setTimeout(()=>n.classList.remove('on'),12000); };
+</script>
 </head>
 <body>
 <div class="cargando" id="cargando"><div><span class="logo-f2o"><img src="logo.jpg" alt=""></span><b>FIGHT2ONE</b>Montando el pabellón…<div class="barra"><i></i></div></div></div>
@@ -269,15 +288,6 @@ html.embed #patro .nota-e{display:block}
 #patro .oro{background:#d4a72c;color:#000}
 #patro .bla{background:#fff;color:#000}
 #patro input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
-#patro .noti{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));max-width:520px;margin:0 auto;background:#101012f2;border:1px solid #d4a72c66;box-shadow:0 18px 40px -12px #000;padding:14px 14px 14px 16px;transform:translateY(-140%);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.3,1.2),opacity .3s;pointer-events:auto;z-index:5;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-#patro .noti.on{transform:none;opacity:1}
-#patro .noti b{display:block;font:800 16px 'Inter Tight',sans-serif;padding-right:26px}
-#patro .noti p{margin:4px 0 12px;color:#b9b9be;font-size:13px;line-height:1.35}
-#patro .noti .fila{display:flex;gap:8px}
-#patro .noti a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font:800 14px 'Inter Tight',sans-serif;text-decoration:none}
-#patro .noti .dos{background:#d4a72c;color:#000}
-#patro .noti .wa{background:#25d366;color:#04210f}
-#patro .noti .x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;background:none;color:#8d8d93;font-size:18px;cursor:pointer}
 #patro .carga{position:fixed;inset:0;display:grid;place-items:center;background:#000;transition:opacity .6s;font:600 14px 'Inter Tight',sans-serif;color:#a0a0a5;letter-spacing:.12em}
 #patro .carga.fuera{opacity:0}
 </style>
@@ -297,15 +307,6 @@ html.embed #patro .nota-e{display:block}
     </div>
     
   </div></div>
-  <div class="noti" id="p-noti" role="status" aria-live="polite">
-    <button class="x" id="p-noti-x" aria-label="Cerrar">✕</button>
-    <b>Así se vería tu marca el 13 de marzo</b>
-    <p>Pide el dossier de patrocinio o escríbenos por WhatsApp.</p>
-    <div class="fila">
-      <a class="dos" href="https://wa.me/34663942172?text=Hola%2C%20he%20probado%20mi%20logo%20en%20la%20web%20y%20quiero%20el%20dossier%20de%20patrocinio%20de%20la%20Fight2One%2013" target="_blank" rel="noopener">Pedir dossier</a>
-      <a class="wa" href="https://wa.me/34663942172?text=Hola%2C%20he%20probado%20mi%20logo%20en%20la%20web%20y%20quiero%20patrocinar%20la%20Fight2One%2013" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
-    </div>
-  </div>
   <div class="carga" id="p-carga">MONTANDO EL PABELLÓN…</div>
 </div>
 
@@ -1516,7 +1517,6 @@ window.__show({sala:30,jaula:55,color:'#fff3dc',moviles:false,vel:60,seguidor:fa
       r.setViewport(b.left,H-b.bottom,b.width,b.height); r.setScissor(b.left,H-b.bottom,b.width,b.height); r.render(sc,c); });
     r.setScissorTest(false);
   };
-  document.getElementById('p-noti-x').addEventListener('click',()=>document.getElementById('p-noti').classList.remove('on'));
   setTimeout(()=>document.getElementById('p-carga').classList.add('fuera'),400);
   setTimeout(()=>document.getElementById('p-carga').remove(),1200);
   document.getElementById('p-file').addEventListener('change',e=>{
@@ -1538,7 +1538,7 @@ window.__show({sala:30,jaula:55,color:'#fff3dc',moviles:false,vel:60,seguidor:fa
       const opaco=borde.length&&nb>borde.length*0.9;
       LOGO_USR={img:r,lum:lum/n,bg:bg?`rgb(${bg.map(Math.round).join(',')})`:null,foto:opaco&&!bg};
       window.__redibujarHuecos(); window.__zoom();
-      clearTimeout(window.__tNoti); window.__tNoti=setTimeout(()=>document.getElementById('p-noti').classList.add('on'),1500);
+      clearTimeout(window.__tNoti); window.__tNoti=setTimeout(()=>{ if(window.parent!==window) window.parent.postMessage({tipo:'f2o-logo'},location.origin); else window.__notiMovil?.(); },1500);
       document.getElementById('p-subir').textContent='Cambiar logo';
       document.getElementById('p-sub').textContent='Así se vería tu marca en la F2ONE 13. Solo lo ves tú: no se sube a ningún sitio.';
       URL.revokeObjectURL(img.src);
