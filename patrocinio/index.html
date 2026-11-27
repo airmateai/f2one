@@ -875,7 +875,8 @@ const PANTALLAS=[]; const pantTex=[];
   const mat=new THREE.MeshBasicMaterial({map:t}); const cara=new THREE.Mesh(new THREE.PlaneGeometry(w-0.1,0.85),mat); cara.position.set(0,0.5,0.13); g.add(cara);
   scene.add(g); clicable(g,'patro'); PANTALLAS.push({g,mat}); pantTex.push(t); });
 const texCinta=textura(2048,64,(g,w,h,t)=>{ g.fillStyle='#000'; g.fillRect(0,0,w,h); const n=t.userData.nombres||[]; g.font='44px Anton, Impact, sans-serif'; g.textBaseline='middle'; g.fillStyle=n.length?'#d4a72c':'#2c2c2c';
-  if(n.some(esHue)){ let x=10; while(x<w){ huecoDraw(g,x,4,230,h-8,30); g.textAlign='left'; g.textBaseline='middle'; g.font='44px Anton, Impact, sans-serif'; g.fillStyle='#d4a72c'; g.fillText('   FIGHT2ONE   ',x+240,h/2+3); x+=240+g.measureText('   FIGHT2ONE   ').width; } return; }
+  if(n.some(esHue)){ g.font='44px Anton, Impact, sans-serif'; const tw=g.measureText('FIGHT2ONE').width, u0=230+tw+80, nU=Math.max(1,Math.floor(w/u0)), u=w/nU;
+    for(let k=0;k<nU;k++){ const x=k*u; huecoDraw(g,x+20,4,230,h-8,30); g.textAlign='left'; g.textBaseline='middle'; g.font='44px Anton, Impact, sans-serif'; g.fillStyle='#d4a72c'; g.fillText('FIGHT2ONE',x+20+230+(u-230-20-tw)/2,h/2+3); } return; }
   if(n.some(esAir)){ const pz=[['AIRMATE','#fff'],['   ◆   ','#2e9b5b'],['FIGHT2ONE','#d4a72c'],['   ◆   ','#2e9b5b']]; let x=10; while(x<w){ pz.forEach(([s,c])=>{ g.fillStyle=c; g.fillText(s,x,h/2+3); x+=g.measureText(s).width; }); } return; }
   const txt=(n.length?n:['FIGHT2ONE']).map(x=>x.toUpperCase()).join('   ◆   ')+'   ◆   FIGHT2ONE   ◆   '; let x=10, tw=Math.max(200,g.measureText(txt).width); while(x<w){ g.fillText(txt,x,h/2+3); x+=tw; } });
 texCinta.wrapS=THREE.RepeatWrapping; texCinta.repeat.set(2,1);
@@ -887,7 +888,7 @@ const BANDEROLAS=[]; [0.9,1.57,2.25,4.03,4.71,5.4].map(th=>{ const p=ePunto(19.5
     g.save(); g.translate(w/2,h/2); g.rotate(-Math.PI/2); g.textAlign='center'; g.textBaseline='middle'; g.font='86px Anton, Impact, sans-serif'; if(d.lit&&esHue(d.txt)){ g.restore(); g.save(); g.translate(w/2,h/2); g.rotate(-Math.PI/2); huecoDraw(g,-h/2+40,-w/2+40,h-80,w-80,70); g.restore(); return; }
     if(d.lit&&esAir(d.txt)){ g.restore(); g.save(); g.strokeStyle='#2e9b5b'; g.lineWidth=10; g.strokeRect(10,10,w-20,h-20); const lh=150, lw=lh*1.3053; if(AIR.complete&&AIR.naturalWidth) g.drawImage(AIR,(w-lw)/2,60,lw,lh); g.translate(w/2,h/2+70); g.rotate(-Math.PI/2); g.textAlign='center'; g.textBaseline='middle'; g.font='800 84px "Inter Tight", sans-serif'; g.fillStyle='#fff'; g.fillText('AIRMATE',0,0); g.restore(); return; }
     g.fillStyle=d.lit?'#d4a72c':'#2c2c2c'; g.fillText(corta(g,(d.txt||'Libre').toUpperCase(),h-80),0,0); g.restore(); });
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(2.2,5.5),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide})); m.position.set(x,13,z); m.rotation.y=r; scene.add(m); clicable(m,'patro'); BANDEROLAS.push(t); });
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(2.2,5.5),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide})); m.position.set(x,13,z); m.rotation.y=r; m.visible=!HUECO; scene.add(m); clicable(m,'patro'); BANDEROLAS.push(t); });
 
 window.__geo={ pant:PANTALLAS.map(p=>[p.g.position.x,p.g.position.z,p.g.rotation.y]), ePunto:(d,th)=>{ const q=ePunto(d,th); return [q.x,q.z]; } };
 /* 6 · Estructura de luces sobre la jaula (pagos) */
