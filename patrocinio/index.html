@@ -254,7 +254,7 @@ html.embed #patro .nota-e{display:block}
 #patro .cab a{pointer-events:auto;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:Anton,Impact,sans-serif;letter-spacing:.05em;font-size:18px}
 #patro .cab img{width:30px;height:30px;border-radius:7px}
 #patro .cab span{font-size:11px;letter-spacing:.2em;color:#d4a72c;font-weight:700}
-#patro .collage{flex:1;min-height:0;display:grid;gap:4px;grid-template-columns:1fr 1fr;grid-template-rows:1.35fr 1fr;grid-template-areas:"a a" "b c";padding:0 4px}
+#patro .collage{flex:1;min-height:0;display:grid;gap:4px;grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr;grid-template-areas:"a" "b" "c";padding:0 4px}
 @media(min-width:900px){ #patro .collage{grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;grid-template-areas:"a b" "a c"} }
 #patro .v{position:relative;min-height:0}
 #patro .v span{position:absolute;left:10px;bottom:10px;background:#000b;border:1px solid #ffffff26;padding:5px 9px;font:700 11px 'Inter Tight',sans-serif;letter-spacing:.16em;text-transform:uppercase}
@@ -286,7 +286,7 @@ html.embed #patro .nota-e{display:block}
       <input type="file" id="p-file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
       <a class="btn oro" href="https://wa.me/34663942172?text=Hola%2C%20quiero%20patrocinar%20la%20Fight2One%2013" target="_blank" rel="noopener">Quiero patrocinar</a>
     </div>
-    <p class="nota-e">Tu logo no se sube a ningún sitio: solo lo ves tú.</p>
+    
   </div></div>
   <div class="carga" id="p-carga">MONTANDO EL PABELLÓN…</div>
 </div>
@@ -754,7 +754,7 @@ const texLona=textura(1536,1536,(g,w,h)=>{
   const LR=HUECO?250:190, LY=HUECO?h/2:h/2-70; if(LOGO?.complete&&LOGO.naturalWidth){ g.save(); g.beginPath(); g.arc(w/2,LY,LR,0,Math.PI*2); g.clip(); g.drawImage(LOGO,w/2-LR,LY-LR,LR*2,LR*2); g.restore(); }
   g.textAlign='center'; g.textBaseline='middle'; if(!HUECO){ g.font='150px Anton, Impact, sans-serif'; g.lineWidth=10; g.strokeStyle='#111'; g.strokeText('FIGHT2ONE',w/2,h/2+200); g.fillStyle='#d4a72c'; g.fillText('FIGHT2ONE',w/2,h/2+200); }
   g.font='74px Anton, Impact, sans-serif'; g.fillStyle='rgba(30,30,30,.32)';
-  PATRO_NOMBRES.length&&esHue(PATRO_NOMBRES[0]) ? [0,1,2,3].forEach(i=>{ const an=i*Math.PI/2+Math.PI/4; g.save(); g.translate(w/2,h/2); g.rotate(an); g.translate(0,h*0.30); huecoDraw(g,-170,-80,340,160,66,'rgba(40,40,40,.75)'); g.restore(); })
+  PATRO_NOMBRES.length&&esHue(PATRO_NOMBRES[0]) ? [0,1,2,3].forEach(i=>{ const an=i*Math.PI/2+Math.PI/4; g.save(); g.translate(w/2,h/2); g.rotate(an); g.translate(0,h*0.30); huecoDraw(g,-210,-100,420,200,78,'rgba(40,40,40,.75)'); g.restore(); })
   : PATRO_NOMBRES.slice(0,1).length&&esAir(PATRO_NOMBRES[0])&&AIR.complete&&AIR.naturalWidth ? [0,1,2,3].forEach(i=>{ g.save(); g.translate(w/2,h/2); g.rotate(i*Math.PI/2+Math.PI/4); g.translate(0,h*0.30); g.rotate(Math.PI); g.globalAlpha=0.9; g.drawImage(AIR,-72,-120,144,110); g.fillStyle='#1a1a1a'; g.font='800 64px "Inter Tight", sans-serif'; g.fillText('AIRMATE',0,80); g.restore(); })
   : PATRO_NOMBRES.slice(0,4).forEach((n,i)=>{ g.save(); g.translate(w/2,h/2); g.rotate(i*Math.PI/2+Math.PI/4); g.fillText(n.toUpperCase(),0,h*0.31); g.restore(); });
 });
@@ -1477,6 +1477,13 @@ window.__show({sala:30,jaula:55,color:'#fff3dc',moviles:false,vel:60,seguidor:fa
     t=>{ const a=0.5+t*0.12; return [[Math.cos(a)*9.5,6.2,Math.sin(a)*9.5],[0,0.9,0]]; },
     t=>{ const k=vaiven(t,16), th=-2.2+k*0.9; const c=ep(-11,th), q=ep(11.2,th+0.55); return [[c[0],3.4,c[1]],[q[0],4.7,q[1]]]; },
     t=>{ const k=vaiven(t,12); return [[ELA_-19+k*7,3.1,-5.5+k*4],[ELA_,3.5,0]]; } ];
+  const CERCA=[
+    t=>[[Math.cos(0.5+t*0.12)*3.2,8.2,Math.sin(0.5+t*0.12)*3.2],[0,0.8,0]],
+    t=>{ const th=1.2+Math.sin(t*0.25)*0.12; const c=ep(4,th), q=ep(11.0,th); return [[c[0],4.8,c[1]],[q[0],5.7,q[1]]]; },
+    t=>[[ELA_-9.5,3.3,-1.2+Math.sin(t*0.3)*0.6],[ELA_,3.4,0]] ];
+  let ZOOM0=-99; window.__zoom=()=>{ ZOOM0=performance.now()/1000; };
+  const zoomK=t=>{ const d=t-ZOOM0; if(d<0||d>7.5) return 0; const e=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; return d<1.2?e(d/1.2):d<5.5?1:e(1-(d-5.5)/2); };
+  const mezcla=(a,b,k)=>a.map((v,i)=>v.map((x,j)=>x+(b[i][j]-x)*k));
   const CAMS=PL.map(()=>new THREE.PerspectiveCamera(50,1,0.5,320));
   window.__camara=()=>{};
   window.__multi=(r,sc)=>{
@@ -1484,7 +1491,7 @@ window.__show({sala:30,jaula:55,color:'#fff3dc',moviles:false,vel:60,seguidor:fa
     r.setScissorTest(false); r.setClearColor(0x000000,1); r.clear();
     r.setScissorTest(true);
     CAMS.forEach((c,i)=>{ const el=document.getElementById('v'+i); const b=el.getBoundingClientRect(); if(b.width<2||b.height<2) return;
-      const asp=b.width/b.height, [pp,tt]=PL[i](t), fz=i===0?Math.min(1.6,Math.max(1,1.05/asp)):1; c.fov=i===0?50:Math.min(88,2*Math.atan(Math.tan((i===1?17:25)*Math.PI/180)*Math.max(1,1.35/asp))*180/Math.PI); c.position.set(tt[0]+(pp[0]-tt[0])*fz,tt[1]+(pp[1]-tt[1])*fz,tt[2]+(pp[2]-tt[2])*fz); c.lookAt(...tt); c.aspect=b.width/b.height; c.updateProjectionMatrix();
+      const zk=zoomK(t), asp=b.width/b.height, [pp,tt]=mezcla(PL[i](t),CERCA[i](t),zk), fz=zk>0?1:i===0?Math.min(1.6,Math.max(1,1.05/asp)):1; c.fov=zk>0?50+(i===1?-14:0)*zk+(i===0?0:0):i===0?50:Math.min(88,2*Math.atan(Math.tan((i===1?17:25)*Math.PI/180)*Math.max(1,1.35/asp))*180/Math.PI); c.position.set(tt[0]+(pp[0]-tt[0])*fz,tt[1]+(pp[1]-tt[1])*fz,tt[2]+(pp[2]-tt[2])*fz); c.lookAt(...tt); c.aspect=b.width/b.height; c.updateProjectionMatrix();
       r.setViewport(b.left,H-b.bottom,b.width,b.height); r.setScissor(b.left,H-b.bottom,b.width,b.height); r.render(sc,c); });
     r.setScissorTest(false);
   };
@@ -1501,7 +1508,7 @@ window.__show({sala:30,jaula:55,color:'#fff3dc',moviles:false,vel:60,seguidor:fa
       if(!n) return;
       const r=document.createElement('canvas'); r.width=x1-x0+1; r.height=y1-y0+1; r.getContext('2d').drawImage(c,-x0,-y0);
       LOGO_USR={img:r,lum:lum/n,opaco:n>(c.width*c.height)*0.97};
-      window.__redibujarHuecos();
+      window.__redibujarHuecos(); window.__zoom();
       document.getElementById('p-subir').textContent='Cambiar logo';
       document.getElementById('p-sub').textContent='Así se vería tu marca en la F2ONE 13. Solo lo ves tú: no se sube a ningún sitio.';
       URL.revokeObjectURL(img.src);
