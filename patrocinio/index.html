@@ -244,23 +244,27 @@ html.embed #patro .nota-e{display:block}
 #patro .nota-e{display:none;width:100%;margin:0;color:#8d8d93;font-size:12px;text-align:center}
 </style>
 <style>
-.noti-movil{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));max-width:420px;margin:0 auto;z-index:9999;display:flex;gap:11px;align-items:flex-start;padding:11px 13px 12px;border-radius:22px;background:rgba(38,38,40,.78);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 30px -8px rgba(0,0,0,.6);color:#fff;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter Tight',system-ui,sans-serif;transform:translateY(-160%);transition:transform .6s cubic-bezier(.2,1,.3,1.15)}
+.noti-movil{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));max-width:420px;margin:0 auto;z-index:9999;padding:11px 13px 12px;border-radius:22px;background:rgba(38,38,40,.8);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 30px -8px rgba(0,0,0,.6);color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter Tight',system-ui,sans-serif;transform:translateY(-160%);transition:transform .6s cubic-bezier(.2,1,.3,1.15)}
 .noti-movil.on{transform:none}
+.noti-movil .fila{display:flex;gap:11px;align-items:flex-start}
 .noti-movil img{width:38px;height:38px;border-radius:9px;flex:0 0 auto;margin-top:1px}
 .noti-movil .c{flex:1;min-width:0}
-.noti-movil .app{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.6);letter-spacing:.01em;margin-bottom:2px;text-transform:uppercase}
+.noti-movil .app{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.6);margin-bottom:2px;text-transform:uppercase;padding-right:34px}
 .noti-movil .app span{text-transform:none}
 .noti-movil b{display:block;font-size:15px;font-weight:600;line-height:1.25}
 .noti-movil p{margin:1px 0 0;font-size:14.5px;line-height:1.3;color:rgba(255,255,255,.92)}
+.noti-movil .acc{display:block;margin-top:11px;padding:11px;border-radius:12px;background:#d4a72c;color:#000;text-align:center;text-decoration:none;font-size:15px;font-weight:700}
+.noti-movil .x{position:absolute;top:7px;right:9px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:rgba(255,255,255,.75);font-size:13px;line-height:26px;padding:0;cursor:pointer}
 </style>
 <script>
 window.__notiMovil=function(){ let n=document.getElementById('noti-movil');
-  if(!n){ n=document.createElement('a'); n.id='noti-movil'; n.className='noti-movil'; n.target='_blank'; n.rel='noopener';
-    n.href='https://wa.me/34663942172?text='+encodeURIComponent('Hola, he probado mi logo en la web y quiero patrocinar la Fight2One 13');
-    n.innerHTML='<img src="'+(window.__NOTI_ICONO||'logo.jpg')+'" alt=""><div class="c"><div class="app">Fight2One<span>ahora</span></div><b>Así se vería tu marca el 13 de marzo 🔥</b><p>Toca aquí y escríbenos por WhatsApp para patrocinar la F2ONE 13.</p></div>';
+  if(!n){ n=document.createElement('div'); n.id='noti-movil'; n.className='noti-movil'; n.setAttribute('role','status');
+    const wa='https://wa.me/34663942172?text='+encodeURIComponent('Hola, he probado mi logo en la web y quiero el dossier de patrocinio de la Fight2One 13');
+    n.innerHTML='<button class="x" aria-label="Cerrar">✕</button><div class="fila"><img src="'+(window.__NOTI_ICONO||'logo.jpg')+'" alt=""><div class="c"><div class="app">Fight2One<span>ahora</span></div><b>Así se vería tu marca el 13 de marzo 🔥</b><p>Pide el dossier y te contamos cómo patrocinar la F2ONE 13.</p></div></div><a class="acc" target="_blank" rel="noopener" href="'+wa+'">Pedir dossier</a>';
     document.body.appendChild(n);
-    let y0=null; n.addEventListener('touchstart',e=>{ y0=e.touches[0].clientY; },{passive:true}); n.addEventListener('touchmove',e=>{ if(y0!==null&&e.touches[0].clientY-y0<-25){ n.classList.remove('on'); y0=null; } },{passive:true}); }
-  n.classList.remove('on'); void n.offsetWidth; n.classList.add('on'); clearTimeout(n._t); n._t=setTimeout(()=>n.classList.remove('on'),12000); };
+    n.querySelector('.x').addEventListener('click',()=>n.classList.remove('on'));
+    let y0=null; n.addEventListener('touchstart',e=>{ y0=e.touches[0].clientY; },{passive:true}); n.addEventListener('touchmove',e=>{ if(y0!==null&&e.touches[0].clientY-y0<-30){ n.classList.remove('on'); y0=null; } },{passive:true}); }
+  n.classList.add('on'); };
 </script>
 </head>
 <body>
