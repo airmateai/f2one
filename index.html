@@ -368,7 +368,7 @@ footer .lema{width:100%;margin:0;font-stretch:75%;font-weight:900;text-transform
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Fight2One, inicio"><img src="img/logo.webp" alt="" width="34" height="34"><b>FIGHT2ONE</b></a>
     <nav aria-label="Principal">
-      <a href="#proxima">F2ONE 13</a><a href="#cartel" data-en="Results">Resultados</a><a href="#momentos" data-en="Highlights">Momentos</a><a href="#patrocina" data-en="Sponsor">Patrocina</a>
+      <a href="#inicio">F2ONE 13</a><a href="#cartel" data-en="Results">Resultados</a><a href="#momentos" data-en="Highlights">Momentos</a><a href="#patrocina" data-en="Sponsor">Patrocina</a>
     </nav>
     <button class="idioma" id="idioma" type="button" aria-label="English">EN</button>
     <a class="btn btn-oro" href="#grada" data-en="Notify me">Avísame</a>
@@ -405,6 +405,7 @@ footer .lema{width:100%;margin:0;font-stretch:75%;font-weight:900;text-transform
         </form>
         <p class="capta-err" role="alert"></p>
         <p class="micro" data-en="Free. Few emails, unsubscribe in one click.">Gratis. Pocos emails y te das de baja con un clic.</p>
+        <a class="btn btn-lin js-entradas" href="#grada" hidden>Entradas</a>
       </div>
     </div>
   </div>
@@ -420,44 +421,15 @@ footer .lema{width:100%;margin:0;font-stretch:75%;font-weight:900;text-transform
   </ul>
 </section>
 
-<section class="prox" id="proxima" aria-labelledby="h-prox">
-  <div class="prox-foto foto-rv"><img src="img/ig-golpe.webp" alt="Puñetazo en la cara en un combate de la F2ONE 12" width="1800" height="1199" loading="lazy" style="object-position:30% 30%"></div>
-  <div class="prox-tx">
-    <span class="eti">13 · 03 · 2027</span>
-    <h2 class="cond tit-rv" id="h-prox"><span class="linea"><span data-en="Fight2One">Vuelve</span></span><span class="linea"><span data-en="is back">Fight2One</span></span></h2>
-    <p data-en="The fight card and tickets will be announced very soon. Those on the list hear first, by email.">El cartel y las entradas se anuncian muy pronto. Quien está apuntado se entera el primero, por email.</p>
-    <ul class="ficha">
-      <li data-en="&lt;span&gt;Date&lt;/span&gt;Saturday 13 March"><span>Fecha</span>Sábado 13 de marzo</li>
-      <li data-en="&lt;span&gt;Venue&lt;/span&gt;Pabellón Santiago Martín"><span>Lugar</span>Pabellón Santiago Martín</li>
-      <li data-en="&lt;span&gt;Fight card&lt;/span&gt;To be announced"><span>Cartel</span>Por anunciar</li>
-      <li><span data-en="Tickets">Entradas</span><b id="ficha-entradas" data-en="To be announced" style="font-weight:700">Por anunciar</b></li>
-    </ul>
-    <div class="ctas">
-      <a class="btn btn-oro" href="#grada" data-en="Notify me">Avísame</a>
-      <a class="btn btn-lin js-entradas" href="#grada" hidden>Entradas</a>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="cartel" aria-labelledby="h-cartel">
   <div class="wrap">
     <div class="cab">
       <div><span class="eti" data-en="17 Oct 2026 · Pabellón Quico Cabrera">17 oct 2026 · Pabellón Quico Cabrera</span><h2 class="cond tit-rv" id="h-cartel"><span class="linea"><span data-en="Results">Resultados</span></span><span class="linea"><span>F2ONE 12</span></span></h2></div>
       <p data-en="Eleven fights, an MMA world title and the first K1 Grand Prix in Fight2One history.">Once combates, un título mundial de MMA y el primer Grand Prix de K1 de Fight2One.</p>
     </div>
-    <ol class="cartel" id="lista-combates" aria-label="Combates de la F2ONE 12"></ol>
-    <p class="nota-pub" data-en="Results as published by @fight2one.">Resultados tal como los publicó @fight2one.</p>
-    <div class="tras rv">
-      <div><b data-en="Don’t miss the 13th">Que no se te pase la 13</b><p data-en="Saturday 13 March · Pabellón Santiago Martín. We email you the fight card and the day tickets go on sale.">Sábado 13 de marzo · Pabellón Santiago Martín. Te mandamos el cartel y el día que salen las entradas.</p></div>
-      <div>
-        <form class="capta js-capta" data-donde="resultados" novalidate>
-          <label class="sr" for="r-email">Tu email</label>
-          <input id="r-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Tu email" data-en-ph="Your email" required>
-          <button class="btn btn-oro" type="submit" data-en="Notify me">Avísame</button>
-        </form>
-        <p class="capta-err" role="alert"></p>
-      </div>
-    </div>
+    <ol class="cartel" id="lista-combates" aria-label="Combates de la F2ONE 12"></ol><div id="fin-cartel" aria-hidden="true"></div>
+    
+    
   </div>
 </section>
 
@@ -494,7 +466,7 @@ footer .lema{width:100%;margin:0;font-stretch:75%;font-weight:900;text-transform
 
 <section class="sec historia" id="temporada" aria-labelledby="h-temp" style="padding-top:0">
   <div class="wrap">
-    <div class="cab"><div><span class="eti" data-en="Since 2023">Desde 2023</span><h2 class="cond tit-rv" id="h-temp"><span class="linea"><span data-en="Every fight night">Todas las veladas</span></span></h2></div><p data-en="Twelve fight nights in Tenerife since March 2023, and the 13th is coming. Tap any night on the timeline.">Doce veladas en Tenerife desde marzo de 2023 y llega la 13. Toca cualquier velada en la línea del tiempo.</p></div>
+    <div class="cab"><div><span class="eti" data-en="Since 2023">Desde 2023</span><h2 class="cond tit-rv" id="h-temp"><span class="linea"><span data-en="Every fight night">Todas las veladas</span></span></h2></div><p data-en="Twelve fight nights in Tenerife since March 2023.">Doce veladas en Tenerife desde marzo de 2023.</p></div>
     <div class="vel rv" id="vel" aria-live="polite">
       <div class="vel-fondo" id="vel-fondo" aria-hidden="true"></div>
       <div class="vel-tx" id="vel-tx"></div>
@@ -511,12 +483,8 @@ footer .lema{width:100%;margin:0;font-stretch:75%;font-weight:900;text-transform
     <div>
       <span class="eti" data-en="Fight2One’s crowd">La Grada de Fight2One</span>
       <h2 class="cond tit-rv" id="h-grada"><span class="linea"><span data-en="Be the">Entérate</span></span><span class="linea"><span data-en="first to know">el primero</span></span></h2>
-      <p data-en="Fight nights are announced by email first.">Las veladas se anuncian primero por email.</p>
-      <ul class="ventajas">
-        <li data-en="&lt;b&gt;Tickets:&lt;/b&gt; we email you the day they go on sale."><b>Entradas:</b> te escribimos el mismo día que salen a la venta.</li>
-        <li data-en="&lt;b&gt;Fight card:&lt;/b&gt; the bouts and fighters as soon as they’re confirmed."><b>Cartel:</b> los combates y los peleadores, en cuanto se cierren.</li>
-        <li data-en="&lt;b&gt;No spam:&lt;/b&gt; few emails, unsubscribe any time."><b>Sin spam:</b> pocos emails y te das de baja cuando quieras.</li>
-      </ul>
+      <p data-en="Fight card and tickets, by email, before anyone else.">El cartel y las entradas, por email y antes que nadie.</p>
+      
     </div>
     <div class="caja rv">
       <div id="form-lista">
@@ -526,7 +494,7 @@ footer .lema{width:100%;margin:0;font-stretch:75%;font-weight:900;text-transform
           <button class="btn btn-oro" type="submit" data-en="Sign me up">Apuntarme</button>
         </form>
         <p class="capta-err" role="alert"></p>
-        <p class="micro" data-en="Free. Only for the fight card, the bouts and tickets.">Gratis. Solo para el cartel, los combates y las entradas.</p>
+        <p class="micro" data-en="Free. Unsubscribe in one click.">Gratis. Te das de baja con un clic.</p>
       </div>
       <div class="dentro" id="dentro" hidden><span class="eti" data-en="Done">Hecho</span><b class="cond" data-en="You’re in">Estás dentro</b><p data-en="We’ll let you know about the F2ONE 13 fight card and tickets.">Te avisamos del cartel y de las entradas de la F2ONE 13.</p>
         <a class="btn btn-lin js-compartir" href="#" target="_blank" rel="noopener" data-en="Send it to a friend">Pásaselo a un amigo</a></div>
@@ -610,7 +578,7 @@ const ORIGEN=(()=>{ const q=new URLSearchParams(location.search), o=q.get('o')||
   return leeS('f2o_origen')||(/instagram/i.test(document.referrer)?'instagram':'web'); })();
 
 /* Entradas */
-if(ENTRADAS_URL){ $$('.js-entradas').forEach(a=>{ a.hidden=false; a.href=ENTRADAS_URL; a.target='_blank'; a.rel='noopener'; a.dataset.es='Comprar entradas'; a.dataset.en='Buy tickets'; }); const fe=$('#ficha-entradas'); fe.dataset.es='A la venta'; fe.dataset.en='On sale'; }
+if(ENTRADAS_URL){ $$('.js-entradas').forEach(a=>{ a.hidden=false; a.href=ENTRADAS_URL; a.target='_blank'; a.rel='noopener'; a.dataset.es='Comprar entradas'; a.dataset.en='Buy tickets'; }); const fe=$('#ficha-entradas'); if(fe){ fe.dataset.es='A la venta'; fe.dataset.en='On sale'; } }
 
 /* Vídeos: solo se cargan los que están a la vista (el del héroe solo en el móvil) */
 function reproducir(v){ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}); }
@@ -691,7 +659,7 @@ function abrirAviso(){
 $('#aviso-no').addEventListener('click',()=>{ guarda('f2o_aviso_no',String(Date.now()+3*864e5)); cerrarAviso(); });
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&avisoAbierto) cerrarAviso(); });
 setTimeout(abrirAviso,35000);
-if('IntersectionObserver' in window){ const fin=$('#cartel .nota-pub'); new IntersectionObserver((es,o)=>{ if(es.some(x=>x.isIntersecting)){ o.disconnect(); setTimeout(abrirAviso,1200); } }).observe(fin); }
+if('IntersectionObserver' in window){ const fin=$('#fin-cartel'); if(fin) new IntersectionObserver((es,o)=>{ if(es.some(x=>x.isIntersecting)){ o.disconnect(); setTimeout(abrirAviso,1200); } }).observe(fin); }
 if(lee('f2o_lista')) yaDentro();
 $$('.js-capta').forEach(form=>form.addEventListener('submit',async e=>{
   e.preventDefault(); const inp=form.querySelector('input'), btn=form.querySelector('button'), err=form.nextElementSibling, txt=btn.textContent;
