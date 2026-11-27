@@ -301,6 +301,14 @@ section.sec{padding:clamp(72px,10vw,130px) 0}
 .dentro p{color:var(--gris);margin:10px 0 18px}
 @media(max-width:860px){.grada .wrap{grid-template-columns:1fr}}
 
+/* Patrocina: pabellón 3D con el logo del visitante */
+#patrocina{padding:clamp(56px,8vw,110px) 0}
+.patro{display:grid;grid-template-columns:1fr;gap:26px}
+.patro h3{font-size:clamp(38px,4.6vw,64px);margin:10px 0 12px}
+.patro-txt p{color:var(--gris);margin:0 0 22px;max-width:440px}
+.patro-3d{height:min(86vh,720px);background:#000}
+.patro-3d iframe{display:block;width:100%;height:100%;border:0}
+@media(min-width:900px){.patro{grid-template-columns:minmax(260px,1fr) 2.2fr;align-items:center}.patro-3d{height:640px}}
 /* Patrocina / pelea */
 .dos{display:grid;grid-template-columns:1fr;gap:4px}
 .panel{position:relative;overflow:hidden;min-height:560px;padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
@@ -527,14 +535,14 @@ footer .lema{width:100%;margin:0;font-stretch:75%;font-weight:900;text-transform
 </section>
 
 <section id="patrocina" aria-label="Patrocinio">
-  <div class="dos">
-    <article class="panel">
-      <img src="img/ig-marcas.webp" alt="" width="1800" height="1200" loading="lazy">
+  <div class="wrap patro">
+    <div class="patro-txt">
       <span class="eti" data-en="Sponsorship">Patrocinio</span>
       <h3 class="cond" data-en="Your brand<br>in the cage">Tu marca<br>en la jaula</h3>
-      <p data-en="A packed arena, the live broadcast and our social media.">El pabellón lleno, la retransmisión y nuestras redes.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-oro" href="/patrocinio/" data-en="See your logo in the cage">Mira tu logo en la jaula</a><a class="btn btn-lin" href="https://wa.me/34663942172?text=Hola%2C%20quiero%20el%20dossier%20de%20patrocinio%20de%20Fight2One" target="_blank" rel="noopener" data-en="Get the deck">Pedir dossier</a></div>
-    </article>
+      <p data-en="Upload your logo and see it at F2ONE 13: on the canvas, in the stands and on the fighters' walkout screens.">Sube tu logo y míralo en la F2ONE 13: en la lona, en las gradas y en las pantallas de la entrada de los peleadores.</p>
+      <div><a class="btn btn-lin" href="https://wa.me/34663942172?text=Hola%2C%20quiero%20el%20dossier%20de%20patrocinio%20de%20Fight2One" target="_blank" rel="noopener" data-en="Get the deck">Pedir dossier</a></div>
+    </div>
+    <div class="patro-3d"><iframe id="patro-3d" title="Prueba tu logo en el pabellón de la F2ONE 13" data-src="/patrocinio/?embed" allow="fullscreen"></iframe></div>
   </div>
 </section>
 </main>
@@ -756,6 +764,12 @@ function ponIdioma(l){ LANG=l; document.documentElement.lang=l;
   $$('.cartel .pelea').forEach(el=>el.classList.add('in')); }
 $('#idioma').onclick=()=>{ ponIdioma(LANG==='en'?'es':'en'); guarda('f2o_lang',LANG); };
 if(LANG==='en') ponIdioma('en');
+</script>
+<script>
+(()=>{ const f=document.getElementById('patro-3d'); if(!f) return;
+  const cargar=()=>{ if(!f.src) f.src=f.dataset.src; };
+  if('IntersectionObserver' in window){ const o=new IntersectionObserver(e=>{ if(e.some(x=>x.isIntersecting)){ cargar(); o.disconnect(); } },{rootMargin:'600px 0px'}); o.observe(f); } else cargar();
+})();
 </script>
 </body>
 </html>

@@ -231,6 +231,18 @@ body.embed .toast{top:60px}
 </script>
 <style>body.rec>*:not(#escena):not(#rotulo):not(#patro){display:none!important} #rotulo{position:fixed;inset:0;pointer-events:none;z-index:50;font-family:'Inter Tight',sans-serif;color:#fff}</style>
 <script>document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('rec'));</script>
+<script>if(new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+<style>
+html.embed,html.embed body{touch-action:auto!important}
+html.embed #escena{pointer-events:none}
+html.embed #patro .cab{display:none}
+html.embed #patro .collage{padding:0}
+html.embed #patro h1{display:none}
+html.embed #patro .pie{padding:10px 0 0}
+html.embed #patro .pie>div{max-width:none}
+html.embed #patro .nota-e{display:block}
+#patro .nota-e{display:none;width:100%;margin:0;color:#8d8d93;font-size:12px;text-align:center}
+</style>
 </head>
 <body>
 <div class="cargando" id="cargando"><div><span class="logo-f2o"><img src="logo.jpg" alt=""></span><b>FIGHT2ONE</b>Montando el pabellón…<div class="barra"><i></i></div></div></div>
@@ -274,6 +286,7 @@ body.embed .toast{top:60px}
       <input type="file" id="p-file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
       <a class="btn oro" href="https://wa.me/34663942172?text=Hola%2C%20quiero%20patrocinar%20la%20Fight2One%2013" target="_blank" rel="noopener">Quiero patrocinar</a>
     </div>
+    <p class="nota-e">Tu logo no se sube a ningún sitio: solo lo ves tú.</p>
   </div></div>
   <div class="carga" id="p-carga">MONTANDO EL PABELLÓN…</div>
 </div>
@@ -380,7 +393,7 @@ const MOVIL=innerWidth<900 || TACTIL;
 
 /* ───────── Datos reales del panel (Supabase, misma sesión que el CRM) ───────── */
 async function sesion(){ for(let i=0;i<6;i++){ const { data }=await sb.auth.getSession(); if(data?.session) return data.session; await new Promise(r=>setTimeout(r,500)); } return null; }
-if(window.self!==window.top) document.body.classList.add('embed');
+
 const CIUDAD_IATA={TFN:'Tenerife Norte',TFS:'Tenerife Sur',LPA:'Gran Canaria',ACE:'Lanzarote',FUE:'Fuerteventura',SPC:'La Palma',MAD:'Madrid',BCN:'Barcelona',SVQ:'Sevilla',AGP:'Málaga',VLC:'Valencia',BIO:'Bilbao',ORY:'París Orly',CDG:'París CDG',FCO:'Roma',MXP:'Milán',LIS:'Lisboa',OPO:'Oporto',LHR:'Londres',LGW:'Londres Gatwick',AMS:'Ámsterdam',FRA:'Fráncfort',MUC:'Múnich',BRU:'Bruselas',DUB:'Dublín',WAW:'Varsovia',OTP:'Bucarest',TBS:'Tiflis',IST:'Estambul',CMN:'Casablanca',RAK:'Marrakech',CAI:'El Cairo',DSS:'Dakar',ABJ:'Abiyán',LOS:'Lagos',NBO:'Nairobi',LUN:'Lusaka',DXB:'Dubái',DOH:'Doha',BKK:'Bangkok',GIG:'Río de Janeiro',GRU:'São Paulo',EZE:'Buenos Aires',BOG:'Bogotá',CCS:'Caracas',HAV:'La Habana',MGA:'Managua',TGU:'Tegucigalpa',JFK:'Nueva York',MIA:'Miami'};
 const SIN_COMBATE={a:{nom:'Por decidir'},b:{nom:'Por decidir'},mod:'',titulo:'',peso:'',estado:'pendiente'};
 async function cargarDatos(){ return DEMO(); }
@@ -738,8 +751,8 @@ let PATRO_NOMBRES=[];
 const texLona=textura(1536,1536,(g,w,h)=>{
   g.fillStyle='#f3f3f0'; g.fillRect(0,0,w,h); for(let i=0;i<9000;i++){ g.fillStyle=`rgba(0,0,0,${Math.random()*0.025})`; g.fillRect(Math.random()*w,Math.random()*h,3,3); }
   g.strokeStyle='#d0d0cc'; g.lineWidth=14; g.beginPath(); for(let i=0;i<8;i++){ const a=i*Math.PI/4, x=w/2+Math.cos(a)*w*0.38, y=h/2-Math.sin(a)*h*0.38; i?g.lineTo(x,y):g.moveTo(x,y); } g.closePath(); g.stroke();
-  if(LOGO?.complete&&LOGO.naturalWidth){ g.save(); g.beginPath(); g.arc(w/2,h/2-70,190,0,Math.PI*2); g.clip(); g.drawImage(LOGO,w/2-190,h/2-260,380,380); g.restore(); }
-  g.textAlign='center'; g.textBaseline='middle'; g.font='150px Anton, Impact, sans-serif'; g.lineWidth=10; g.strokeStyle='#111'; g.strokeText('FIGHT2ONE',w/2,h/2+200); g.fillStyle='#d4a72c'; g.fillText('FIGHT2ONE',w/2,h/2+200);
+  const LR=HUECO?250:190, LY=HUECO?h/2:h/2-70; if(LOGO?.complete&&LOGO.naturalWidth){ g.save(); g.beginPath(); g.arc(w/2,LY,LR,0,Math.PI*2); g.clip(); g.drawImage(LOGO,w/2-LR,LY-LR,LR*2,LR*2); g.restore(); }
+  g.textAlign='center'; g.textBaseline='middle'; if(!HUECO){ g.font='150px Anton, Impact, sans-serif'; g.lineWidth=10; g.strokeStyle='#111'; g.strokeText('FIGHT2ONE',w/2,h/2+200); g.fillStyle='#d4a72c'; g.fillText('FIGHT2ONE',w/2,h/2+200); }
   g.font='74px Anton, Impact, sans-serif'; g.fillStyle='rgba(30,30,30,.32)';
   PATRO_NOMBRES.length&&esHue(PATRO_NOMBRES[0]) ? [0,1,2,3].forEach(i=>{ const an=i*Math.PI/2+Math.PI/4; g.save(); g.translate(w/2,h/2); g.rotate(an); g.translate(0,h*0.30); huecoDraw(g,-170,-80,340,160,66,'rgba(40,40,40,.75)'); g.restore(); })
   : PATRO_NOMBRES.slice(0,1).length&&esAir(PATRO_NOMBRES[0])&&AIR.complete&&AIR.naturalWidth ? [0,1,2,3].forEach(i=>{ g.save(); g.translate(w/2,h/2); g.rotate(i*Math.PI/2+Math.PI/4); g.translate(0,h*0.30); g.rotate(Math.PI); g.globalAlpha=0.9; g.drawImage(AIR,-72,-120,144,110); g.fillStyle='#1a1a1a'; g.font='800 64px "Inter Tight", sans-serif'; g.fillText('AIRMATE',0,80); g.restore(); })
@@ -867,8 +880,8 @@ const texCinta=textura(2048,64,(g,w,h,t)=>{ g.fillStyle='#000'; g.fillRect(0,0,w
   const txt=(n.length?n:['FIGHT2ONE']).map(x=>x.toUpperCase()).join('   ◆   ')+'   ◆   FIGHT2ONE   ◆   '; let x=10, tw=Math.max(200,g.measureText(txt).width); while(x<w){ g.fillText(txt,x,h/2+3); x+=tw; } });
 texCinta.wrapS=THREE.RepeatWrapping; texCinta.repeat.set(2,1);
 const matCinta=new THREE.MeshBasicMaterial({map:texCinta});
-texCinta.repeat.set(10,1); matCinta.side=THREE.DoubleSide;
-[[0.58,0.04,0.4,HUECO_SALIDA],[11.22,ANILLOS[1].y0-0.56,ANILLOS[1].y0-0.08,[]]].forEach(([d,y0,y1,h])=>{ const m=new THREE.Mesh(anillo(d,d+0.01,y0,y1,h),matCinta); scene.add(m); clicable(m,'patro'); });
+texCinta.repeat.set(HUECO?7:10,1); matCinta.side=THREE.DoubleSide;
+[[0.58,0.04,0.4,HUECO_SALIDA],(HUECO?[10.9,ANILLOS[1].y0+0.02,ANILLOS[1].y0+0.95,[]]:[11.22,ANILLOS[1].y0-0.56,ANILLOS[1].y0-0.08,[]])].filter((x,i)=>!(HUECO&&i===0)).forEach(([d,y0,y1,h])=>{ const m=new THREE.Mesh(anillo(d,d+0.01,y0,y1,h),matCinta); scene.add(m); clicable(m,'patro'); });
 const BANDEROLAS=[]; [0.9,1.57,2.25,4.03,4.71,5.4].map(th=>{ const p=ePunto(19.5,th); return [p.x,p.z,mirar(p.x,p.z)]; }).forEach(([x,z,r])=>{
   const t=textura(256,640,(g,w,h,tx)=>{ const d=tx.userData; g.fillStyle=d.lit?'#0a0a0a':'#111'; g.fillRect(0,0,w,h); g.strokeStyle=d.lit?'#d4a72c':'#2a2a2a'; g.lineWidth=10; g.strokeRect(10,10,w-20,h-20);
     g.save(); g.translate(w/2,h/2); g.rotate(-Math.PI/2); g.textAlign='center'; g.textBaseline='middle'; g.font='86px Anton, Impact, sans-serif'; if(d.lit&&esHue(d.txt)){ g.restore(); g.save(); g.translate(w/2,h/2); g.rotate(-Math.PI/2); huecoDraw(g,-h/2+40,-w/2+40,h-80,w-80,70); g.restore(); return; }
@@ -1461,7 +1474,7 @@ window.__show({sala:30,jaula:55,color:'#fff3dc',moviles:false,vel:60,seguidor:fa
   const vaiven=(t,p)=>{ const x=(t%(2*p))/p; const k=x<1?x:2-x; return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; };
   const PL=[
     t=>{ const a=0.5+t*0.12; return [[Math.cos(a)*9.5,6.2,Math.sin(a)*9.5],[0,0.9,0]]; },
-    t=>{ const k=vaiven(t,14), th=-2.15+k*0.7; const c=ep(-7.5,th), q=ep(0.6,th+0.32); return [[c[0],2.0,c[1]],[q[0],1.4,q[1]]]; },
+    t=>{ const k=vaiven(t,16), th=-2.2+k*0.9; const c=ep(-11,th), q=ep(11.2,th+0.55); return [[c[0],3.4,c[1]],[q[0],4.7,q[1]]]; },
     t=>{ const k=vaiven(t,12); return [[ELA_-19+k*7,3.1,-5.5+k*4],[ELA_,3.5,0]]; } ];
   const CAMS=PL.map(()=>new THREE.PerspectiveCamera(50,1,0.5,320));
   window.__camara=()=>{};
@@ -1470,7 +1483,7 @@ window.__show({sala:30,jaula:55,color:'#fff3dc',moviles:false,vel:60,seguidor:fa
     r.setScissorTest(false); r.setClearColor(0x000000,1); r.clear();
     r.setScissorTest(true);
     CAMS.forEach((c,i)=>{ const el=document.getElementById('v'+i); const b=el.getBoundingClientRect(); if(b.width<2||b.height<2) return;
-      const asp=b.width/b.height, [pp,tt]=PL[i](t), fz=i===0?Math.min(1.6,Math.max(1,1.05/asp)):1; c.fov=i===0?50:Math.min(88,2*Math.atan(Math.tan(25*Math.PI/180)*Math.max(1,1.35/asp))*180/Math.PI); c.position.set(tt[0]+(pp[0]-tt[0])*fz,tt[1]+(pp[1]-tt[1])*fz,tt[2]+(pp[2]-tt[2])*fz); c.lookAt(...tt); c.aspect=b.width/b.height; c.updateProjectionMatrix();
+      const asp=b.width/b.height, [pp,tt]=PL[i](t), fz=i===0?Math.min(1.6,Math.max(1,1.05/asp)):1; c.fov=i===0?50:Math.min(88,2*Math.atan(Math.tan((i===1?17:25)*Math.PI/180)*Math.max(1,1.35/asp))*180/Math.PI); c.position.set(tt[0]+(pp[0]-tt[0])*fz,tt[1]+(pp[1]-tt[1])*fz,tt[2]+(pp[2]-tt[2])*fz); c.lookAt(...tt); c.aspect=b.width/b.height; c.updateProjectionMatrix();
       r.setViewport(b.left,H-b.bottom,b.width,b.height); r.setScissor(b.left,H-b.bottom,b.width,b.height); r.render(sc,c); });
     r.setScissorTest(false);
   };
