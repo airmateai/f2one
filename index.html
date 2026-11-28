@@ -633,7 +633,8 @@ let avisoAbierto=false;
 addEventListener('scroll',()=>{
   nav.classList.toggle('solid',scrollY>40);
   const g=$('#grada').getBoundingClientRect(), lejos=g.top>innerHeight||g.bottom<0;
-  barra.classList.toggle('on',scrollY>innerHeight*.9&&lejos&&!lee('f2o_lista')&&!avisoAbierto);
+  const pt=$('#patrocina'), enPatro=pt&&(r=>r.top<innerHeight&&r.bottom>0)(pt.getBoundingClientRect()); // no tapar «Sube tu logo»
+  barra.classList.toggle('on',scrollY>innerHeight*.9&&lejos&&!enPatro&&!lee('f2o_lista')&&!avisoAbierto);
 },{passive:true});
 
 /* La Grada: alta en la base de datos de Fight2One (mismo envío desde el héroe y la sección) */
