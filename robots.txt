@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /baja.html
+Disallow: /email/
+
+Sitemap: https://f2one.es/sitemap.xml
