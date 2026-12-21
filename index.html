@@ -89,8 +89,7 @@ a{color:inherit}
 .alta{max-width:560px;justify-self:end;width:100%}
 .alta p.tit{margin:0 0 10px;font-size:15px;font-weight:700}
 @media(max-width:900px){
-  .muro{display:none}
-  .heroe-media video.solo{display:block}
+  .muro{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
   .heroe-media::after{background:linear-gradient(0deg,#000 0,rgba(0,0,0,.8) 45%,rgba(0,0,0,.2) 75%,rgba(0,0,0,.5) 100%)}
   .heroe-pie{grid-template-columns:1fr}
   .alta{justify-self:stretch}
