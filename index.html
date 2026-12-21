@@ -389,7 +389,7 @@ footer .lema{width:100%;margin:0;font-stretch:75%;font-weight:900;text-transform
       <video data-src="vid/f11-2.mp4" poster="vid/f11-2.webp" muted loop playsinline preload="none"></video>
       <video data-src="vid/f11-4.mp4" poster="vid/f11-4.webp" muted loop playsinline preload="none"></video>
     </div>
-    <video class="solo" data-src="vid/f11-movil.mp4" poster="vid/f11-1.webp" muted loop playsinline preload="none"></video>
+    <video class="solo" data-src="vid/f11-movil.mp4" poster="vid/f11-1.webp" muted loop playsinline autoplay preload="auto"></video>
   </div>
   <div class="wrap">
     <span class="eti entra" style="animation-delay:.1s" data-en="Next fight night">Próxima velada</span>
@@ -591,11 +591,13 @@ const ORIGEN=(()=>{ const q=new URLSearchParams(location.search), o=q.get('o')||
 if(ENTRADAS_URL){ $$('.js-entradas').forEach(a=>{ a.hidden=false; a.href=ENTRADAS_URL; a.target='_blank'; a.rel='noopener'; a.dataset.es='Comprar entradas'; a.dataset.en='Buy tickets'; }); const fe=$('#ficha-entradas'); if(fe){ fe.dataset.es='A la venta'; fe.dataset.en='On sale'; } }
 
 /* Vídeos: solo se cargan los que están a la vista (el del héroe solo en el móvil) */
-function reproducir(v){ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}); }
+function reproducir(v){ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{ if(v.classList.contains('solo')) pasarPosters(v); }); }
+// Si el móvil no deja reproducir (ahorro de batería) o no hay vídeo, las fotos de los 4 clips van pasando igual
+function pasarPosters(v){ if(v._pp) return; v._pp=1; const ps=['f11-1','f11-3','f11-2','f11-4'].map(n=>'vid/'+n+'.webp'); ps.forEach(p=>{ const i=new Image(); i.src=p; }); let k=0; setInterval(()=>{ if(!v.paused) return; k=(k+1)%ps.length; v.poster=ps[k]; },4000); }
 if(!RED&&!AHORRO&&'IntersectionObserver' in window){
   const vo=new IntersectionObserver(es=>es.forEach(en=>{ const v=en.target; if(en.isIntersecting&&v.offsetParent!==null) reproducir(v); else if(v.src) v.pause(); }),{threshold:.3});
   $$('video[data-src]').forEach(v=>vo.observe(v));
-}
+} else { const s=document.querySelector('.heroe-media video.solo'); if(s&&s.offsetParent!==null) pasarPosters(s); }
 
 /* Cuenta atrás hasta el día de la velada (00:00 en Canarias, invierno = UTC); cambiar si se confirma la hora */
 const VELADA=Date.UTC(2027,2,13,0,0,0);
