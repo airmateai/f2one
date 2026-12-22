@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0a0a">
+<title>Mi pelea · F2ONE</title>
+<link rel="apple-touch-icon" href="/img/logo.jpg">
+<link rel="icon" href="/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{
+  --fondo:#0a0a0a;--fondo2:#141414;--fondo3:#1c1c1c;--linea:rgba(255,255,255,.12);--linea2:rgba(255,255,255,.24);
+  --blanco:#f5f5f2;--gris:#a3a3a0;--gris2:#6e6e6b;--oro:#d4a72c;--rojo:#d7262e;--verde:#3fa66b;
+  --letra:Archivo,system-ui,sans-serif;--g:18px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--fondo);color:var(--blanco);font-family:var(--letra);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.cond{font-stretch:75%;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.005em}
+main{max-width:560px;margin:0 auto;padding:0 var(--g) 60px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px var(--g);max-width:560px;margin:0 auto}
+header img{height:34px;width:auto;display:block}
+header span{color:var(--gris);font-size:14px}
+.hola{padding:18px 0 8px}
+.hola h1{font-size:44px;margin:0;overflow-wrap:break-word;min-width:0}
+.hola p{margin:6px 0 0;color:var(--gris)}
+.cuenta{display:flex;align-items:baseline;gap:10px;margin:18px 0 6px;padding:16px;border:1px solid var(--linea);background:var(--fondo2)}
+.cuenta b{font-size:56px;color:var(--oro)}
+.cuenta span{color:var(--gris);font-size:15px}
+section{margin-top:26px}
+h2{font-size:24px;margin:0 0 10px;color:var(--blanco)}
+.caja{border:1px solid var(--linea);background:var(--fondo2);padding:16px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;text-align:center}
+.vs .lado{min-width:0}
+.vs .foto{width:84px;height:84px;margin:0 auto 8px;background:var(--fondo3) center/cover no-repeat;border:1px solid var(--linea2);display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--gris2)}
+.vs .nom{font-size:22px;overflow-wrap:break-word}
+.vs .rec{color:var(--gris);font-size:14px}
+.vs .x{font-size:30px;color:var(--oro)}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linea);border:1px solid var(--linea);margin-top:14px}
+.datos div{background:var(--fondo2);padding:10px 12px}
+.datos small{display:block;color:var(--gris);font-size:13px}
+.datos b{font-size:17px}
+.estado{display:inline-block;margin-top:12px;font-size:14px;padding:4px 10px;border:1px solid var(--linea2)}
+.estado.ok{border-color:var(--verde);color:var(--verde)}
+.estado.no{border-color:var(--oro);color:var(--oro)}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--linea)}
+.fila:first-child{border-top:0;padding-top:0}
+.fila:last-child{padding-bottom:0}
+.fila .t{min-width:0}
+.fila .t b{display:block}
+.fila .t small{color:var(--gris);font-size:14px}
+.sello{font-size:14px;white-space:nowrap}
+.sello.falta{color:var(--oro)}.sello.recibido{color:var(--gris)}.sello.ok{color:var(--verde)}
+button,.btn{font:inherit;font-weight:800;font-size:15px;cursor:pointer;border:1px solid var(--oro);background:var(--oro);color:#111;padding:10px 14px;text-decoration:none;display:inline-block;text-align:center}
+button.sec,.btn.sec{background:transparent;color:var(--blanco);border-color:var(--linea2)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--blanco);outline-offset:2px}
+button:hover:not(:disabled),.btn:hover{filter:brightness(1.08)}
+.ancho{display:block;width:100%;margin-top:12px}
+.dia{color:var(--oro);font-weight:800;font-size:15px;margin:14px 0 4px}
+.dia:first-child{margin-top:0}
+.hora{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:6px 0}
+.hora b{font-variant-numeric:tabular-nums}
+.hora small{display:block;color:var(--gris);font-size:14px}
+.dinero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--linea);border:1px solid var(--linea)}
+.dinero div{background:var(--fondo2);padding:10px 12px}
+.dinero small{display:block;color:var(--gris);font-size:13px}
+.dinero b{font-size:19px;font-variant-numeric:tabular-nums}
+.nada{color:var(--gris);margin:0}
+.aviso{padding:60px 0;text-align:center}
+.aviso h1{font-size:40px;margin:0 0 10px}
+.aviso p{color:var(--gris)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--blanco);color:#111;padding:10px 16px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+dialog{background:var(--fondo2);color:var(--blanco);border:1px solid var(--linea2);padding:20px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h3{margin:0 0 12px;font-size:24px}
+label{display:block;margin:12px 0 6px;color:var(--gris);font-size:14px}
+select,input[type=file]{width:100%;font:inherit;color:var(--blanco);background:var(--fondo3);border:1px solid var(--linea2);padding:10px}
+select:focus-visible,input:focus-visible{outline:2px solid var(--oro);outline-offset:1px}
+.acciones{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.err{color:var(--rojo);font-size:14px;min-height:1em;margin:8px 0 0}
+footer{max-width:560px;margin:30px auto 0;padding:0 var(--g) 40px;color:var(--gris2);font-size:13px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header><img src="/img/logo.webp" alt="F2ONE" width="120" height="34"><span id="cab">Portal del peleador</span></header>
+<main id="app"><div class="aviso"><p>Cargando tu pelea…</p></div></main>
+<noscript><main><div class="aviso"><h1 class="cond">Activa JavaScript</h1><p>Necesitas JavaScript para ver tu pelea.</p></div></main></noscript>
+<footer>Este enlace es solo tuyo. No lo compartas.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="dlg">
+  <form method="dialog" id="fsubir">
+    <h3 class="cond">Subir documento</h3>
+    <label for="cat">¿Qué es?</label>
+    <select id="cat">
+      <option>Licencia</option><option>Certificado médico</option><option>Contrato</option>
+      <option>Pasaporte / DNI</option><option>Seguro</option><option>Otro</option>
+    </select>
+    <label for="arch">Archivo (foto o PDF, máximo 25 MB)</label>
+    <input type="file" id="arch" accept="image/*,application/pdf">
+    <p class="err" id="err" role="alert"></p>
+    <div class="acciones"><button type="button" class="sec" id="cancelar">Cancelar</button><button type="submit" id="bsubir">Subir</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL='https://vjofxmfwdybktpwiuanc.supabase.co';
+const SB_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZqb2Z4bWZ3ZHlia3Rwd2l1YW5jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0NzU5NDYsImV4cCI6MjA5MDA1MTk0Nn0.ixU-33c0FEkO7F5xjWb3YHkvj_pQuR0gsJETrGA8ZTE';
+const WHATSAPP='34663942172';
+const sb=supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:false,autoRefreshToken:false}});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(n)||0);
+const fecha=(d,o)=>d?new Date(d).toLocaleString('es-ES',Object.assign({timeZone:'Atlantic/Canary'},o)):'';
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600);};
+
+// La clave va en el enlace (#clave) y se guarda en este móvil para volver sin el enlace.
+let TOKEN=(location.hash||'').replace(/^#/,'').replace(/^k=/,'').trim();
+if(TOKEN) try{localStorage.setItem('f2o_portal',TOKEN);}catch(e){}
+else try{TOKEN=localStorage.getItem('f2o_portal')||'';}catch(e){}
+let D=null;
+
+async function cargar(){
+  if(!TOKEN||TOKEN.length<30) return sinAcceso();
+  const {data,error}=await sb.rpc('f2o_portal',{p_token:TOKEN});
+  if(error){ $('#app').innerHTML='<div class="aviso"><h1 class="cond">Sin conexión</h1><p>No hemos podido cargar tu pelea. Prueba en un momento.</p><button onclick="cargar()">Reintentar</button></div>'; return; }
+  if(!data) return sinAcceso();
+  D=data; pintar();
+}
+function sinAcceso(){
+  try{localStorage.removeItem('f2o_portal');}catch(e){}
+  $('#app').innerHTML=`<div class="aviso"><h1 class="cond">Enlace no válido</h1><p>Pide tu enlace a la organización de F2ONE.</p><a class="btn" href="https://wa.me/${WHATSAPP}">Escribir por WhatsApp</a></div>`;
+}
+
+const ini=n=>esc((n||'?').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase());
+const foto=(url,nom)=>url?`<div class="foto" style="background-image:url('${esc(url)}')" role="img" aria-label="${esc(nom)}"></div>`:`<div class="foto" aria-hidden="true">${ini(nom)}</div>`;
+
+function pintar(){
+  const p=D.peleador,v=D.velada,c=D.combate,papeles=D.papeles||[],h=[];
+  const nombre=p.apodo?`${p.nombre.split(' ')[0]} «${p.apodo}»`:p.nombre.split(' ')[0];
+  h.push(`<div class="hola"><h1 class="cond">Hola, ${esc(nombre)}</h1><p>${v?esc(v.nombre)+(v.recinto?', '+esc(v.recinto):''):'Aún no tienes velada asignada.'}</p></div>`);
+
+  if(v?.fecha){ const dias=Math.ceil((new Date(v.fecha)-Date.now())/864e5);
+    if(dias>0) h.push(`<div class="cuenta"><b class="cond">${dias}</b><span>${dias===1?'día':'días'} para la velada<br>${esc(fecha(v.fecha,{weekday:'long',day:'numeric',month:'long'}))}</span></div>`);
+    else if(dias===0) h.push(`<div class="cuenta"><b class="cond">Hoy</b><span>es la velada</span></div>`); }
+
+  // Lo que falta
+  const faltan=papeles.filter(x=>x.estado==='falta');
+  h.push(`<section><h2 class="cond">Tus papeles</h2><div class="caja">${papeles.length?papeles.map(x=>`
+    <div class="fila"><div class="t"><b>${esc(x.tipo)}</b>${x.caduca?`<small>Caduca el ${esc(fecha(x.caduca,{day:'numeric',month:'short',year:'numeric'}))}</small>`:''}</div>
+    ${x.estado==='falta'?`<button class="sec" onclick="abrir('${esc(x.tipo)}')">Subir</button>`:`<span class="sello ${x.estado}">${x.estado==='ok'?'Correcto':'En revisión'}</span>`}</div>`).join(''):'<p class="nada">Cuando tengas velada asignada, aquí verás lo que necesitas.</p>'}
+    ${faltan.length?`<p class="nada" style="margin-top:12px">Te ${faltan.length===1?'falta 1 papel':'faltan '+faltan.length+' papeles'}. Súbelos con una foto o un PDF.</p>`:''}</div></section>`);
+
+  // Combate
+  if(c){ const r=c.rival;
+    h.push(`<section><h2 class="cond">Tu combate</h2><div class="caja">
+      <div class="vs"><div class="lado">${foto(p.foto,p.nombre)}<div class="nom cond">${esc(p.apodo||p.nombre)}</div><div class="rec">${esc(p.record||'')}</div></div>
+      <div class="x cond">VS</div>
+      <div class="lado">${r?foto(r.foto,r.nombre)+`<div class="nom cond">${esc(r.apodo||r.nombre)}</div><div class="rec">${esc([r.record,r.pais].filter(Boolean).join(', '))}</div>`:'<div class="foto" aria-hidden="true">?</div><div class="nom cond">Por confirmar</div>'}</div></div>
+      ${r?.gimnasio?`<p class="nada" style="text-align:center;margin-top:8px">Rival del gimnasio ${esc(r.gimnasio)}</p>`:''}
+      <div class="datos">
+        <div><small>Modalidad</small><b>${esc(c.modalidad||'Por confirmar')}</b></div>
+        <div><small>Peso</small><b>${esc(c.peso||p.peso||'Por confirmar')}</b></div>
+        <div><small>Asaltos</small><b>${c.asaltos||'Por confirmar'}</b></div>
+        <div><small>Orden</small><b>${c.orden?`Combate nº ${c.orden}`:'Por confirmar'}</b></div>
+      </div>
+      ${c.titulo?`<p style="margin:12px 0 0"><b>${esc(c.titulo)}</b></p>`:''}
+      ${c.ganador?`<span class="estado ok">${c.ganador==='tu'?'Ganaste':c.ganador==='empate'?'Empate':'Perdiste'}${c.metodo?' por '+esc(c.metodo):''}</span>`:`<span class="estado ${c.estado==='confirmado'?'ok':'no'}">${c.estado==='confirmado'?'Combate confirmado':'Pendiente de confirmar'}</span>`}
+    </div></section>`); }
+
+  // Pesaje
+  if(v){ const tol=v.tolerancia_kg, pes=D.pesajes||[], citaPes=(D.programa||[]).find(x=>/pesaje/i.test(x.titulo));
+    h.push(`<section><h2 class="cond">Pesaje</h2><div class="caja">
+      <div class="fila"><div class="t"><b>Tienes que dar ${esc(c?.peso||p.peso||'el peso pactado')}</b>${tol!=null&&tol!==''?`<small>Margen de ${String(tol).replace('.',',')} kg</small>`:''}</div></div>
+      ${citaPes?`<div class="fila"><div class="t"><b>${esc(diaTxt(citaPes.dia))}, ${esc(citaPes.hora||'')}</b><small>${esc(citaPes.lugar||'Lugar por confirmar')}</small></div></div>`:''}
+      ${pes.map(x=>`<div class="fila"><div class="t"><b>${String(x.peso).replace('.',',')} kg</b><small>Pesaje ${esc(String(x.tipo).toLowerCase())}, ${esc(fecha(x.hora,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small></div></div>`).join('')}
+    </div></section>`); }
+
+  // Viaje y hotel
+  if(v){ const x=D.viaje;
+    h.push(`<section><h2 class="cond">Viaje y hotel</h2><div class="caja">${x?`
+      ${x.vuelo||x.salida?`<div class="fila"><div class="t"><b>${esc(x.vuelo||'Vuelo')}${x.origen?' desde '+esc(x.origen):''}</b><small>${x.salida?'Sale '+esc(fecha(x.salida,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):''}${x.llegada?'<br>Llega '+esc(fecha(x.llegada,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+' (hora de Canarias)':''}</small></div><span class="sello ${x.estado==='confirmado'?'ok':'falta'}">${x.estado==='confirmado'?'Confirmado':x.estado==='reservado'?'Reservado':'Sin billete'}</span></div>`:''}
+      ${x.localizador?`<div class="fila"><div class="t"><b>Localizador</b><small>${esc(x.localizador)}</small></div><button class="sec" onclick="copiar('${esc(x.localizador)}')">Copiar</button></div>`:''}
+      ${x.hotel_estado!=='sin'||v.hotel?`<div class="fila"><div class="t"><b>${esc(v.hotel||'Hotel')}</b><small>${x.habitacion?'Habitación '+esc(x.habitacion)+'<br>':''}${x.hotel_entrada?'Del '+esc(fecha(x.hotel_entrada,{day:'numeric',month:'short'}))+(x.hotel_salida?' al '+esc(fecha(x.hotel_salida,{day:'numeric',month:'short'})):''):''}</small></div><span class="sello ${x.hotel_estado==='confirmada'?'ok':'falta'}">${x.hotel_estado==='confirmada'?'Confirmado':'Pendiente'}</span></div>`:''}`
+    :'<p class="nada">La organización está preparando tu viaje. Te aparecerá aquí en cuanto esté.</p>'}</div></section>`); }
+
+  // Horario
+  const prog=D.programa||[];
+  if(prog.length){ const dias=[...new Set(prog.map(x=>x.dia))].sort((a,b)=>a-b);
+    h.push(`<section><h2 class="cond">Horario</h2><div class="caja">${dias.map(d=>`<div class="dia">${esc(diaTxt(d))}</div>${prog.filter(x=>x.dia===d).map(x=>`<div class="hora"><b>${esc(x.hora||'')}</b><div>${esc(x.titulo)}${x.lugar?`<small>${esc(x.lugar)}</small>`:''}</div></div>`).join('')}`).join('')}</div></section>`); }
+
+  // Dinero
+  if(c&&Number(c.bolsa)>0){ const pend=Math.max(0,Number(c.bolsa)-Number(c.pagado||0)), pg=(D.pagos||[]);
+    h.push(`<section><h2 class="cond">Tu bolsa</h2><div class="dinero"><div><small>Bolsa</small><b>${eur(c.bolsa)}</b></div><div><small>Cobrado</small><b>${eur(c.pagado)}</b></div><div><small>Pendiente</small><b>${eur(pend)}</b></div></div>
+      ${pg.length?`<div class="caja" style="border-top:0">${pg.map(x=>`<div class="fila"><div class="t"><b>${esc(x.concepto)}</b><small>${x.tipo==='pago'?'Pago':x.tipo==='reembolso'?'Reembolso':'Descuento'}${x.fecha?', '+esc(fecha(x.fecha,{day:'numeric',month:'short'})):''}</small></div><span class="sello ${x.pagado?'ok':'falta'}">${x.tipo==='descuento'?'−':''}${eur(x.importe)}${x.pagado?'':' pendiente'}</span></div>`).join('')}</div>`:''}</section>`); }
+
+  // Documentos
+  const docs=D.documentos||[];
+  h.push(`<section><h2 class="cond">Tus documentos</h2><div class="caja">${docs.length?docs.map(x=>`<div class="fila"><div class="t"><b>${esc(x.categoria)}</b><small>${esc(x.nombre)}, ${esc(fecha(x.fecha,{day:'numeric',month:'short'}))}</small></div><span class="sello recibido">Enviado</span></div>`).join(''):'<p class="nada">Aún no has subido nada.</p>'}
+    <button class="ancho" onclick="abrir()">Subir un documento</button></div></section>`);
+
+  h.push(`<section><a class="btn sec ancho" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, soy '+p.nombre+' (F2ONE). ')}" target="_blank" rel="noopener">¿Dudas? Escribe a la organización</a></section>`);
+  $('#app').innerHTML=h.join('');
+  $('#cab').textContent=v?.nombre||'Portal del peleador';
+}
+function diaTxt(d){ const v=D.velada; if(!v?.fecha) return d===0?'Día de la velada':d===-1?'Víspera':'Dos días antes';
+  const f=new Date(new Date(v.fecha).getTime()+d*864e5); const t=fecha(f,{weekday:'long',day:'numeric',month:'long'});
+  return (d===0?'Día de la velada, ':'')+t; }
+window.copiar=t=>{navigator.clipboard?.writeText(t).then(()=>toast('Copiado'));};
+
+// Subir documentos: van a la carpeta privada del peleador; la organización los ve en su panel.
+const dlg=$('#dlg');
+window.abrir=tipo=>{ $('#err').textContent=''; $('#arch').value=''; if(tipo) $('#cat').value=tipo; dlg.showModal(); };
+$('#cancelar').onclick=()=>dlg.close();
+$('#fsubir').addEventListener('submit',async e=>{ e.preventDefault(); const f=$('#arch').files[0], err=$('#err'), b=$('#bsubir');
+  if(!f){err.textContent='Elige un archivo';return;}
+  if(f.size>25*1048576){err.textContent='El archivo pesa más de 25 MB';return;}
+  b.disabled=true; b.textContent='Subiendo…';
+  try{
+    const limpio=f.name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.\-]+/g,'-').slice(-80)||'documento';
+    const ruta=`portal/${TOKEN}/${crypto.randomUUID()}-${limpio}`;
+    const up=await sb.storage.from('f2o-archivos').upload(ruta,f,{contentType:f.type||'application/octet-stream',upsert:false});
+    if(up.error) throw up.error;
+    const r=await sb.rpc('f2o_portal_doc',{p_token:TOKEN,p_ruta:ruta,p_nombre:f.name,p_categoria:$('#cat').value,p_tamano:f.size,p_tipo:f.type||null});
+    if(r.error) throw r.error;
+    dlg.close(); toast('Enviado. La organización lo revisará.'); await cargar();
+  }catch(x){ err.textContent='No se ha podido subir. Prueba otra vez o mándalo por WhatsApp.'; console.error(x); }
+  finally{ b.disabled=false; b.textContent='Subir'; }
+});
+window.addEventListener('hashchange',()=>{ const t=location.hash.replace(/^#/,'').replace(/^k=/,''); if(t){TOKEN=t; try{localStorage.setItem('f2o_portal',t);}catch(e){} cargar();} });
+cargar();
+</script>
+</body>
+</html>
